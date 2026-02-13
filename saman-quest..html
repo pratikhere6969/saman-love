@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Saman ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    height:100vh;
+    background:radial-gradient(circle at top,#090016,#000);
+    overflow:hidden;
+    color:white;
+}
+
+/* Space */
+.space{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://i.imgur.com/7b1bXQF.png');
+    animation:spaceMove 180s linear infinite;
+    opacity:0.35;
+}
+@keyframes spaceMove{
+    from{background-position:0 0;}
+    to{background-position:10000px 5000px;}
+}
+
+/* Glow */
+.glow{
+    position:absolute;
+    width:650px;
+    height:650px;
+    background:radial-gradient(circle, rgba(255,0,150,0.22), transparent 70%);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    animation:pulse 7s infinite alternate;
+}
+@keyframes pulse{
+    from{transform:translate(-50%,-50%) scale(0.9);}
+    to{transform:translate(-50%,-50%) scale(1.15);}
+}
+
+/* Card */
+.card{
+    position:relative;
+    z-index:5;
+    max-width:850px;
+    margin:auto;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:50px;
+    text-align:center;
+    box-shadow:0 0 60px rgba(255,0,150,0.25);
+}
+
+/* Screens */
+.screen{display:none; animation:fadeIn 1.5s ease;}
+.screen.active{display:block;}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(25px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3.8rem;
+    color:#ff8fd6;
+    text-shadow:0 0 25px rgba(255,143,214,0.9);
+}
+
+p{
+    margin-top:15px;
+    font-size:1.2rem;
+    line-height:1.8;
+    opacity:0.9;
+}
+
+/* Button */
+.btn{
+    margin-top:35px;
+    padding:15px 45px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff2f92,#ff8fd6);
+    color:white;
+    font-size:1.05rem;
+    cursor:pointer;
+    box-shadow:0 0 30px rgba(255,47,146,0.8);
+    transition:0.4s;
+}
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 50px rgba(255,47,146,1);
+}
+
+/* Final */
+.final{
+    font-size:1.5rem;
+    margin-top:25px;
+    color:#ffd1ea;
+    text-shadow:0 0 18px rgba(255,183,229,0.9);
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    color:#ff4fa3;
+    animation:float 6s linear infinite;
+    pointer-events:none;
+}
+@keyframes float{
+    0%{transform:translateY(0) scale(1); opacity:1;}
+    100%{transform:translateY(-900px) scale(1.6); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="space"></div>
+<div class="glow"></div>
+
+<div class="card">
+
+    <!-- Screen 1 -->
+    <div class="screen active" id="s1">
+        <h1>Saman ❤️</h1>
+        <p>This is not a message.  
+        It’s a journey.</p>
+        <button class="btn" onclick="next(1)">Begin 💫</button>
+    </div>
+
+    <!-- Screen 2 -->
+    <div class="screen" id="s2">
+        <h1>Level One 🌙</h1>
+        <p>Clicking once is easy.  
+        Staying is love.</p>
+        <button class="btn" onclick="next(2)">Continue 💖</button>
+    </div>
+
+    <!-- Screen 3 -->
+    <div class="screen" id="s3">
+        <h1>Level Two ✨</h1>
+        <p>Not everyone gets effort.  
+        Not everyone gets time.  
+        But you get both.</p>
+        <button class="btn" onclick="next(3)">Go Deeper 💌</button>
+    </div>
+
+    <!-- Screen 4 -->
+    <div class="screen" id="s4">
+        <h1>Level Three 🌌</h1>
+        <p>
+            Every heartbeat I have,  
+            every dream I see,  
+            every tomorrow I imagine —  
+            has only one name.
+        </p>
+        <button class="btn" onclick="next(4)">Reveal 💎</button>
+    </div>
+
+    <!-- Screen 5 -->
+    <div class="screen" id="s5">
+        <h1>Final Truth ❤️</h1>
+        <p class="final">
+            🌌 <strong>Ansh loves you in every universe — if it exists.</strong><br>
+            In every timeline.  
+            In every reality.  
+            In every version of life.
+        </p>
+        <p class="final">
+            You are not my Valentine.  
+            You are my forever. 💍
+        </p>
+    </div>
+
+</div>
+
+<script>
+function next(n){
+    document.getElementById("s"+n).classList.remove("active");
+    document.getElementById("s"+(n+1)).classList.add("active");
+
+    // hearts
+    for(let i=0;i<15;i++){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(Math.random()*25+15)+"px";
+        h.style.animationDuration=(Math.random()*3+3)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }
+}
+</script>
+
+</body>
+</html>
